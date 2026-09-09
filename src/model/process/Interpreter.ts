@@ -197,10 +197,10 @@ export class Interpreter
         
         const ms = this.space.plunger.meterings;
         // ккд через роботу
-        const met = ms[ms.length - 1]
+        const metering = ms[ms.length - 1]
         const Q = this.space.givenHeat;
-        const effQ = met.u / Q;
-        const copQ = Q / (-met.u);
+        const effQ = metering.u / Q;
+        const copQ = Q / (-metering.u);
 
         // carnot
         if (param == 'carnot' || param == 'rcarnot') { 
