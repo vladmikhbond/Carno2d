@@ -96,26 +96,23 @@ section {
 
 /* <!------------------ bottom panel ----------------> */
 .bottom-panel {
-   margin-top: 4px;
-   width: var(--canvas-width);
+   margin-top: 8px;
+
 } 
 
-#savedInStore {
+.scene-select {
     display: inline; 
     height: var(--element-height);
-    width: calc(var(--canvas-width) - 154px);
-    font-size: smaller;
+    width: calc(var(--canvas-width) - 305px);
 }
-
+.scene-name {
+    display: inline; 
+    width: 150px !important;
+}
 .scene-btn {
     vertical-align: top; 
     background-color: lightblue;
     width: 70px;
-}
-
-#repoArea {
-    /* width: var(--canvas-width); */
-    display: none;
 }
 
 /*  -------------------- for help.html ------------------- */

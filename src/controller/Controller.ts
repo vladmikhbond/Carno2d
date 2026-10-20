@@ -198,40 +198,53 @@ export default class Controller
 
     } 
 
+    // повертає серіалізовану модель у вигляді рядку JSON
+    
+    getCurrentModelAsJson(): string {
+        const processArea = <HTMLTextAreaElement>document.getElementById('processArea'); 
+        return processArea.value;
+    }
+
+    // оновлює модель з рядку JSON
+    setCurrentModelWithJson(jsonStr: string) {
+        processArea.value = jsonStr ? jsonStr : "no script";
+    }
 
     addDataHandlers() 
     {
-        const processArea = <HTMLTextAreaElement>document.getElementById('processArea'); 
-        const savedSelect = <HTMLSelectElement>document.getElementById("savedInStore"); 
+        const sceneSelect = <HTMLSelectElement>document.getElementById("sceneSelect");
+        const sceneName = <HTMLInputElement> document.getElementById("sceneName");
+        const saveSceneButton = <HTMLButtonElement>document.getElementById("saveSceneButton");
+        const removeSceneButton = <HTMLButtonElement>document.getElementById("removeSceneButton");
+
         fillSavedSelect();
 
-        // Put script to local store
+        // Зберегти скрипт в базі даних
         //
-        document.getElementById("saveSceneButton")!.addEventListener("click", () => {
-            const script = processArea.value;
-            let regex = /^title\s(.*)$/gm;
-            let res = regex.exec(script)
-            if (res) {
-                let key = res[1].trim();          
-                localStorage.setItem(key, script);
-                fillSavedSelect();
-            } else {
-                alert ('No title command in the script.')
-            }
+        saveSceneButton.addEventListener("click", () => {
+            if (!sceneName.value) 
+                return;
+            const script = this.getCurrentModelAsJson();          
+            localStorage.setItem(sceneName.value, script);
+            fillSavedSelect();
         });
 
-        // Get script from local store
+        // Завантажити скрипт з бази даних
         // 
-        savedSelect.addEventListener("change",   () => {
-            let key = savedSelect.selectedOptions[0].value
+        sceneSelect.addEventListener("change",   () => {
+            let key = sceneSelect.selectedOptions[0].value
             const val = localStorage.getItem(key);
-            processArea.value = val ? val : "no script";
+            if (val) {
+                this.setCurrentModelWithJson(val)
+            } else {
+                processArea.value = "no script"
+            }
         });     
  
         // Remove script from local store
         //
-        document.getElementById("loadSceneButton")!.addEventListener("click", () => {
-            let key = savedSelect.selectedOptions[0].value
+        removeSceneButton.addEventListener("click", () => {
+            let key = sceneSelect.selectedOptions[0].value
             const val = localStorage.getItem(key);
             if (val) {
                 processArea.value = val;
@@ -244,13 +257,13 @@ export default class Controller
         function fillSavedSelect() {
             const keys = Object.keys(localStorage);
             keys.sort();
-            savedSelect.innerHTML = "";
+            sceneSelect.innerHTML = "";
             // Add options to savedSelect element. One option for every key.
             keys.forEach((key) => {
                 const option = document.createElement("option");
                 option.value = key;
                 option.textContent = key;
-                savedSelect.appendChild(option);
+                sceneSelect.appendChild(option);
             });
         }
     }
