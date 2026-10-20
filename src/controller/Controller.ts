@@ -199,15 +199,14 @@ export default class Controller
     } 
 
     // повертає серіалізовану модель у вигляді рядку JSON
-    
     getCurrentModelAsJson(): string {
         const processArea = <HTMLTextAreaElement>document.getElementById('processArea'); 
-        return processArea.value;
+        return JSON.stringify(processArea.value);
     }
 
     // оновлює модель з рядку JSON
     setCurrentModelWithJson(jsonStr: string) {
-        processArea.value = jsonStr ? jsonStr : "no script";
+        processArea.value = JSON.parse(jsonStr);
     }
 
     addDataHandlers() 
