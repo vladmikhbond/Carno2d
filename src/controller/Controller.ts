@@ -32,7 +32,7 @@ export default class Controller
         this.addDataHandlers();
         this.addProcessHandlers();
 
-        this.setModelSize();
+        this.changeSpaceSize();
         view.draw1();
         view.draw2();
     }
@@ -97,7 +97,7 @@ export default class Controller
         });   
     }
 
-    setModelSize() {
+    private changeSpaceSize() {
         let [w, h] = [this.space.width, this.space.height];
         document.documentElement.style.setProperty('--canvas-width', w+'px');
         document.documentElement.style.setProperty('--canvas-height', h+'px');            
@@ -116,7 +116,7 @@ export default class Controller
                 const size = getParams("sizeParams");
                 this.space.width = size.w;
                 this.space.height = size.h;
-                this.setModelSize();               
+                this.changeSpaceSize();               
             }                
         }); 
 

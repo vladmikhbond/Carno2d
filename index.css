@@ -1,8 +1,8 @@
 ﻿
 :root {
-    --canvas-width: 800px;
-    --canvas-height: 600px;
-    --element-height: 50px;
+    --canvas-width: 600px;
+    --canvas-height: 550px;
+    --element-height: 44px;
 }
 
 /* <!------------------ top panel ----------------> */
@@ -26,13 +26,13 @@ input[type="checkbox"] {
 }
 
 input[type="text"] {
-    width: calc(var(--canvas-width) - 320px);
+    width: calc(var(--canvas-width) - 260px);
     padding: 10px;
     text-align: center;
 }
 
 input[type="range"] {
-     width: calc((var(--canvas-width) - 310px) / 2);
+     width: calc((var(--canvas-width) - 350px) / 2);
 }
 
 label {
