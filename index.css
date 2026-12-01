@@ -6,6 +6,16 @@
 }
 
 /* <!------------------ top panel ----------------> */
+.flex-cestion {
+    display: flex; 
+    width: var(--canvas-width); 
+    justify-content: space-between;
+}
+.emoji-font {
+   font-size: 26px; 
+   padding: 0;
+}
+
 input[type="text"],
 select,
 button {
@@ -19,6 +29,7 @@ select,
 button {
     background-color: rgb(42, 111, 113);
     padding-top: 8px;
+    width: 80px;
 }
 
 input[type="checkbox"] {
@@ -79,6 +90,7 @@ section {
     border-color: lightgray;
     border-width: 1px;
     border-style: solid;
+    margin-bottom: 8px;
 } 
 
 #canvas,
@@ -96,10 +108,6 @@ section {
 }
 
 /* <!------------------ bottom panel ----------------> */
-.bottom-panel {
-   margin-top: 8px;
-
-} 
 
 .scene-select {
     display: inline; 

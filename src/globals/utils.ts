@@ -7,17 +7,6 @@ import {glo} from '../globals/globals.js';
 }
 
 
-export function confirmAction(message: string) {
-    let confirm = document.getElementById('info2')!;
-    confirm.innerHTML = message;
-    confirm.style.display = "inline"
-    setTimeout(function() {
-        confirm.innerHTML = "";
-        confirm.style.display = "none";
-    }, 500);
-}
-
-
 // Перетворює рядок "x1 = 200, y1 = 0, x2 = 200, y2 = 450, c = blue, "
 // на об'єкт {x1: 200, y1: 0, x2: 200, y2: 450, c: "blue", }
 export function str2obj(str: string)

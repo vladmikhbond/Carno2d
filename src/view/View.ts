@@ -151,21 +151,6 @@ export default class View
         ctx.fillText(`E = ${device.erg.toFixed(0)}`, device.x1 + 80, device.y2 + 20);                          
     }
 
-    // drawMeasurer(device: Measurer) 
-    // {
-    //     const ctx = this.ctx;
-    //     // device color        
-    //     ctx.strokeStyle = 'gray';
-    //     ctx.fillStyle = '#00000011';
-          
-    //     // device rectangle
-    //     ctx.fillRect(device.x1, device.y1, device.x2 - device.x1, device.y2 - device.y1);
-        
-    //     // device text
-    //     ctx.fillStyle = (device as Measurer).c;
-    //     ctx.fillText((device as Measurer).c , device.x1, device.y1 - 5);     
-    // }
-
 //#endregion Canvas1    
  
 //#region Canvas2
@@ -202,112 +187,6 @@ export default class View
         } 
         ctx.stroke();   
     }
-
-    // drawDeviceMeters(device: Measurer) 
-    // {
-    //     if (device.meterings.length == 0) 
-    //         return;
-    //     const HISTORY_DEEP = 24;
-    //     let meterings = device.meterings.slice(-HISTORY_DEEP-1, device.meterings.length);
-        
-    //     // low left corner and height of the display area
-    //     let X = doc.canvas2.width - 55;
-    //     let Y = device.y2 + device.shift;
-    //     let H = 100; 
-
-    //     let Kx = 10;
-        
-    //     const ctx = this.ctx2;
-
-    //     // background
-    //     ctx.fillStyle = '#00000011';
-    //     let x0 = X - HISTORY_DEEP * Kx, 
-    //         y0 = Y - H, 
-    //         w = HISTORY_DEEP * Kx;
-
-    //     ctx.fillRect(x0, y0, w, H)
-
-    //     // draw histogram ----------------------
-        
-    //     let histogram = device.histogram;
-    //     ctx.strokeStyle = 'lightgray';
-    //     ctx.beginPath();
-    //     for(let i = 0; i < histogram.length; i++) {
-    //         ctx.moveTo(x0 + i*3, Y);
-    //         ctx.lineTo(x0 + i*3, Y - histogram[i]);
-    //     }
-    //     ctx.stroke();
-
-    //     // draw P & T graphs ------------------------
-
-    //     const TOP_LIMIT = 100, LOW_LIMIT = 25;
-    //     const forScale = meterings.slice(-5);
-        
-    //     // scale T
-    //     let Kt = 1;
-    //     let maxT = Math.max(...forScale.map(m => m.t));
-    //     while (maxT * Kt > TOP_LIMIT) Kt /= 2;
-    //     while (maxT * Kt > 0 && maxT * Kt < LOW_LIMIT) Kt *= 2;
-
-    //     // scale P
-    //     let Kp = 1;
-    //     let maxP = Math.max(...forScale.map(m => m.p));
-    //     while (maxP * Kp > TOP_LIMIT) Kp /= 2;
-    //     while (maxP * Kp > 0 && maxP * Kp < LOW_LIMIT) Kp *= 2;
-        
-    //     // function for drawing one graph
-    //     const drawMeters = (prop: string, Ky: number, values: number[]) => {
-    //         if (!values || values.length == 0)
-    //             return;
-
-    //         ctx.fillStyle = ctx.strokeStyle = prop == 't' ? 'blue' : 'brown';    
-    //         ctx.lineWidth = device == this.space.selectedDevice ? 2 : 1;
-    //         ctx.beginPath();
-    //         let x = X + (1 - values.length) * Kx;
-    //         let y = Y - Ky * values[0];  
-    //         ctx.moveTo(x, y);
-    //         for (let i = 1; i < values.length; i++) 
-    //         {
-    //             x = X + (i - values.length + 1) * Kx;
-    //             y = Y - Ky * values[i];
-    //             ctx.lineTo(x, y);
-    //         }
-    //         ctx.closePath;
-    //         ctx.stroke();
-    //     }
-
-    //     drawMeters('t', Kt, meterings.map(m => m.t));
-    //     drawMeters('p', Kp, meterings.map(m => m.p));
-         
-       
-    //     // ------------  text values of averige T & P  ----------------
-    //     const avg = device.avg();
-    //     if (!avg.n) {
-    //         return;
-    //     }
-    //     const GAP_Y = 15, GAP_X = 5;
-        
-    //     let yT = Y - Kt * avg.t;
-    //     let yP = Y - Kp * avg.p;        
-    //     if (Math.abs(avg.t * Kt - avg.p * Kp) < GAP_Y) {
-    //         if (avg.t * Kt >= avg.p * Kp) {
-    //             yP = yT + GAP_Y; 
-    //         } else {
-    //             yT = yP + GAP_Y; 
-    //         }
-    //     }
-
-    //     ctx.fillStyle = 'blue';
-    //     if (avg.t) 
-    //         ctx.fillText(`T=${avg.t.toFixed(2)}`, X + GAP_X, yT);
-    //     ctx.fillStyle = 'brown';
-    //     if (avg.p) 
-    //         ctx.fillText(`P=${avg.p.toFixed(3)}`, X + GAP_X, yP);   
-    //     ctx.fillStyle = 'black';  
-    //     let ballNumber = avg.n.toFixed(0);
-    //     ctx.fillText(`n=${ballNumber} , mfp=${avg.mfp.toFixed(0)}`, x0 + 5, y0 + 10);
-
-    // }
 
 
     drawPlungerMeters(plun: Plunger) {
@@ -393,7 +272,6 @@ export default class View
 
 //#region Gray Zone
 
-
     showWord(word: string) {
         const ctx = this.ctx;
         ctx.save();
@@ -403,38 +281,14 @@ export default class View
         ctx.restore();
     }
 
-    // drawGrayRect(x1: number, y1: number, x2: number, y2: number,) {
-    //     const ctx = this.ctx;
-    //     ctx.lineWidth = 1;
-    //     ctx.strokeStyle = ctx.fillStyle = 'gray'; 
-    //     ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
-    //     //
-    //     let w = (x2 - x1).toFixed(2);
-    //     let h = (y2 - y1).toFixed(2);
-    //     let text = x2 - x1 < glo.quant && y2 - y1 < glo.quant ? '██' :  `${w} x ${h}`;
-    //     ctx.fillText(text, x2, y2);
-    // }
-
-    // drawGrayLine(x1: number, y1: number, x2: number, y2: number,) {
-    //     const ctx = this.ctx;
-    //     ctx.strokeStyle = 'gray'; 
-    //     ctx.lineWidth = 1;
-        
-    //     ctx.beginPath();
-    //     ctx.moveTo(x1, y1);
-    //     ctx.lineTo(x2, y2);
-    //     ctx.stroke();
-    // }
-
-
 //#endregion Gray Zone
 
 //#region DOM
 
     showTimeAndInfo(time: number) {
-        const el = <HTMLSpanElement>document.getElementById("info");
+        const info = <HTMLSpanElement>document.getElementById("info");
         let strikes = this.space.N ? (glo.strikes * 100 / this.space.N).toFixed(1) : "0";
-        el.innerHTML = `T=${time} &nbsp;&nbsp; N=${this.space.N}, &nbsp;&nbsp; strikes=${strikes}%`;
+        info.innerHTML = `T=${time} &nbsp;&nbsp; N=${this.space.N}, &nbsp;&nbsp; strikes=${strikes}%`;
     } 
 
     // Eq = A/Q, E -теоретично

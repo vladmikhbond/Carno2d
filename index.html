@@ -18,18 +18,17 @@
         <span id="info2"></span>
     </h1>
     <!------------------ top panel 1 ---------------->
-    <section style="display: flex; width: var(--canvas-width); justify-content: space-between;">
-        <input id="sizeParams" type="text" value="w: 600, h: 550">
-
+    <section class="flex-cestion">
         <button id="clearButton" class="command">C</button>
         <button id="execButton" class="command">Exec</button>
-        <button id="runButton" class="command" title="Play-Pause">Run</button>
+        <input id="sizeParams" type="text" value="w: 600, h: 550">
+        <button id="runButton" class="command emoji-font" title="Play-Pause">🕓</button>
     </section>
     <!------------------ top panel 2 ---------------->
-    <section style="display: flex; width: var(--canvas-width); justify-content: space-between;">
+    <section class="flex-cestion">
         <label>          
-            Pretty
-            <input id="prettyBox" type="checkbox" > 
+            Pr
+            <input id="prettyBox" type="checkbox" title="Pretty"> 
         </label>
         <label>
             Vis <span id="visPercentage">10%</span>
@@ -37,13 +36,13 @@
         </label>
 
         <label>
-            Speed 
+            Sp 
             <input id="speedRange" type="range" min="0", max="2" value="2" title="Speed of time">
         </label>
-        <button id="helpButton" class="command" onclick="window.open('help.html', '_blank');">Help</button>
+        <button id="helpButton" class="command emoji-font" onclick="window.open('help.html', '_blank');" >❓</button>
     </section>
-        
-    <section> 
+    <!------------------ testarea ---------------->    
+    <section class="flex-cestion"> 
 <textarea id="processArea" spellcheck="false" title="Вікно команд">
 title         Цикл Отто (бензиновий)
 plunger m=100, n=0
@@ -63,12 +62,12 @@ exhaust     m=100,   v=8000
       </div>
       
     <!-- ------------------bottom panel------------------  -->
-    <div class="bottom-panel">
+    <section class="flex-cestion">
         <button id="saveSceneButton" class="scene-btn" title="Save script">✔</button>
         <input id="sceneName" type="text" class="scene-name" title="Scene name" >
         <select id="sceneSelect" class="scene-select" ></select>
         <button id="removeSceneButton" class="scene-btn" title="Delete script">❌</button>
-    </div>
+    </section>
 
     <script type="module" src="main.js"></script>
 </main>
