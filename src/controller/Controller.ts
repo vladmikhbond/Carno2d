@@ -2,7 +2,7 @@ import {glo, doc} from '../globals/globals.js';
 import Space from '../model/Space.js';
 import View from '../view/View.js';
 
-import { getSizeParams} from './params.js';
+import { getParams} from './params.js';
 import { Interpreter, removeHilights} from '../model/process/Interpreter.js';
 import { ProcessState } from '../model/process/Process.js';
 
@@ -113,11 +113,10 @@ export default class Controller
         document.getElementById("sizeParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
         {
             if (e.key == "Enter") {
-                const size = getSizeParams();
-                if (size) {
-                    [this.space.width, this.space.height] = size;
-                    this.setModelSize();
-                }
+                const size = getParams("sizeParams");
+                this.space.width = size.w;
+                this.space.height = size.h;
+                this.setModelSize();               
             }                
         }); 
 
@@ -126,6 +125,7 @@ export default class Controller
             window.open("help.html", "_blank")?.focus();
         });
 
+        
         // Change visibility of gas particles
         document.getElementById("visRange")!.addEventListener("change", (e: Event) =>
         {   

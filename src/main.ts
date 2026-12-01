@@ -1,9 +1,11 @@
 import Space from './model/Space.js';
 import View from './view/View.js';
 import Controller from './controller/Controller.js';
-import { getSizeParams } from "./controller/params.js";
+import { getParams } from "./controller/params.js";
 
-const space = new Space(...getSizeParams()!);
+const ps = getParams("sizeParams");
+
+const space = new Space(ps.w, ps.h);
 const view = new View(space);
 export const controller = new Controller(space, view);
 

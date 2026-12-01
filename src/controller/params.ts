@@ -1,27 +1,15 @@
-type N2 = [number, number];
 
-export function getSizeParams(): N2 | null
+
+export function getParams(elementId: string)
 {
-    const paramsElement = (document.getElementById("sizeParams") as HTMLInputElement)!;
-    let ps: N2;
+    const paramsElement = <HTMLInputElement>document.getElementById(elementId);
     try {
-        ps = (new Function("", 
-            "let W, H;" + 
-            paramsElement.value + 
-            "; return [W, H]" 
+        return (new Function("", 
+            `return {${paramsElement.value}};`
         ))();
     } catch {
         return errMesage("Grammar error", paramsElement);
     }
-    // перевірки
-    if (ps[0] == undefined || ps[0] <= 0) 
-        return errMesage("W: W > 0", paramsElement);
-
-    if (ps[1] == undefined || ps[1] <= 0) 
-        return errMesage("H: H > 0", paramsElement);
-
-    paramsElement.style.backgroundColor = "";
-    return ps;
 }
 
 
