@@ -63,10 +63,6 @@ select {
     font-size: large;
 }
 
-#info2 {
-    margin-left: 50px;
-    font-size: small;
-}
 
 label {
     display: inline;
