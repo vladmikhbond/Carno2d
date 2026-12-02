@@ -1,5 +1,4 @@
-﻿
-:root {
+﻿:root {
     --canvas-width: 600px;
     --canvas-height: 550px;
     --element-height: 44px;
@@ -10,7 +9,9 @@
     display: flex; 
     width: var(--canvas-width); 
     justify-content: space-between;
+    margin-bottom: 6px;
 }
+
 .emoji-font {
    font-size: 26px; 
    padding: 0;
@@ -46,12 +47,10 @@ input[type="range"] {
      width: calc((var(--canvas-width) - 350px) / 2);
 }
 
-label {
-    margin-right: 30px;
-}
 select {
     width: 120px;
     color: white;
+    padding-top: 4px;
 }
 
 #helpButton {
@@ -63,20 +62,6 @@ select {
     font-size: large;
 }
 
-
-label {
-    display: inline;
-}
-
-section {
-    margin-bottom: 6px;
-}
-
-#processArea {
-    width: var(--canvas-width);
-    height: 200px;
-    font-size: 15px;
-}
 /* <!------------------ canvases ----------------> */
 
 .canvas-frame {
@@ -130,4 +115,13 @@ p {
     font-size: large;
     background-color:aliceblue;
     margin: 1px;
+}
+
+/*  -------------------- Special part ------------------- */
+
+#processArea {
+    width: var(--canvas-width);
+    height: 200px;
+    font-size: 15px;
+    margin: 0;
 }
