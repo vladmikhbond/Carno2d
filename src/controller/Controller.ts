@@ -240,10 +240,10 @@ export default class Controller
             }
         });     
  
-        // Remove script from local store
+        // Видалити скрипт з бази даних
         //
         removeSceneButton.addEventListener("click", () => {
-            let key = sceneSelect.selectedOptions[0].value
+            let key = sceneName.value;
             const val = localStorage.getItem(key);
             if (val) {
                 processArea.value = val;

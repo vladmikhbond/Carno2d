@@ -8,6 +8,5 @@ const ps = getParams("sizeParams");
 const space = new Space(ps.w, ps.h);
 const view = new View(space);
 export const controller = new Controller(space, view);
-
-
+export const KEY_PREFIX = "carno2d.";
 
