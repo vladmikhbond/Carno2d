@@ -27,7 +27,7 @@ export default class Process
         this.view = this.controller.view;        
         this.plunger = this.space.plunger; 
         // draw
-        this.view.draw1();  
+        this.view.draw();  
         this.view.draw2(); 
     }
     

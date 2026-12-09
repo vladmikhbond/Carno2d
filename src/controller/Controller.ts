@@ -33,7 +33,7 @@ export default class Controller
         this.addProcessHandlers();
 
         this.changeSpaceSize();
-        view.draw1();
+        view.draw();
         view.draw2();
     }
 
@@ -47,7 +47,7 @@ export default class Controller
             this.interpreter.process!.procState = ProcessState.Pause; 
             this.time = 0;
             this.view.showTimeAndInfo(0); 
-            this.view.draw1();   
+            this.view.draw();   
         }); 
 
         execButton.addEventListener('click', () => {
@@ -132,7 +132,7 @@ export default class Controller
             const proc = [ 1, 2, 5, 10, 25, 50, 100];
             let value: number = +(e.target as HTMLSelectElement).value;
             this.view.viz = 100 / proc[value];
-            this.view.draw1();
+            this.view.draw();
             document.getElementById("visPercentage")!.innerHTML = proc[value]! + '%';
         });
 
@@ -164,7 +164,7 @@ export default class Controller
                     this.interpreter.process!.procState = ProcessState.Run;
                     setTimeout(() => {
                         this.interpreter.process!.procState = ProcessState.Pause;
-                        this.view.draw1();
+                        this.view.draw();
                         this.view.showTimeAndInfo(this.time);                 
                     }, 10); 
                     break;                    
@@ -179,7 +179,7 @@ export default class Controller
                     // зафіксувати-розфіксувати поршень
                     if (this.space.plunger) {
                         this.space.plunger.fixed = !this.space.plunger.fixed;
-                        this.view.draw1();
+                        this.view.draw();
                     }
                     break;
             }
@@ -282,7 +282,7 @@ export default class Controller
             this.space.measure();
             this.view.draw2();
         }
-        this.view.draw1();
+        this.view.draw();
     }
 
 }
