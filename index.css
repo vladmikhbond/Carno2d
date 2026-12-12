@@ -38,7 +38,7 @@ input[type="checkbox"] {
 }
 
 input[type="text"] {
-    width: calc(var(--canvas-width) - 260px);
+    width: calc(var(--canvas-width) - 180px);
     padding: 10px;
     text-align: center;
 }
